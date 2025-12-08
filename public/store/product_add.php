@@ -1,21 +1,30 @@
 <?php
 require '../../src/config.php';
 require '../../src/helpers.php';
-require '../../src/layout/header.php';
-require '../../src/layout/sidebar.php';
 require_login();
+
+// ambil kategori dulu
 $cats = $pdo->query('SELECT * FROM categories')->fetchAll();
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
    $name = $_POST['name'];
    $category_id = $_POST['category_id'] ?: null;
    $price = (float) $_POST['price'];
    $stock = (int) $_POST['stock'];
+
    $stmt = $pdo->prepare('INSERT INTO products (name, category_id, price, stock) VALUES (?,?,?,?)');
    $stmt->execute([$name, $category_id, $price, $stock]);
-   header('Location: products.php');
+
+   // redirect HARUS sebelum ada HTML
+   header('Location: ' . $base . '/public/store/products.php');
    exit;
 }
+
+// layout HTML mulai di bawah sini
+require '../../src/layout/header.php';
+require '../../src/layout/sidebar.php';
 ?>
+
 
 
 <h1 class="text-2xl mb-4">Add Product</h1>

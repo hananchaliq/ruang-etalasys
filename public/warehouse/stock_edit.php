@@ -5,7 +5,7 @@ $data = $pdo->query("SELECT * FROM warehouse_stock WHERE id=$id")->fetch();
 if (isset($_POST['save'])) {
    $stmt = $pdo->prepare("UPDATE warehouse_stock SET item_name=?, qty=?, location=? WHERE id=?");
    $stmt->execute([$_POST['item_name'], $_POST['qty'], $_POST['location'], $id]);
-   header('Location: stock_list.php');
+   header('Location:' . $base . 'public/warehouse/stock_list.php');
    exit;
 }
 require '../../src/layout/header.php';

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Nov 24, 2025 at 02:52 AM
+-- Generation Time: Dec 08, 2025 at 06:11 AM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.16
 
@@ -34,7 +34,7 @@ CREATE TABLE `attendance` (
   `status` enum('present','absent','late','leave') NOT NULL,
   `note` varchar(255) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `attendance`
@@ -61,7 +61,7 @@ INSERT INTO `attendance` (`id`, `employee_id`, `date`, `status`, `note`, `create
 CREATE TABLE `categories` (
   `id` int NOT NULL,
   `name` varchar(100) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `categories`
@@ -91,7 +91,7 @@ CREATE TABLE `clients` (
   `segment_focus` varchar(100) DEFAULT NULL,
   `status` enum('active','completed','paused') DEFAULT 'active',
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `clients`
@@ -115,7 +115,7 @@ CREATE TABLE `client_attendance` (
   `client_id` int NOT NULL,
   `date` date NOT NULL,
   `status` enum('present','absent') NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `client_attendance`
@@ -196,7 +196,7 @@ CREATE TABLE `client_progress` (
   `progress_percent` int NOT NULL,
   `notes` text,
   `recorded_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `client_progress`
@@ -258,7 +258,7 @@ CREATE TABLE `customers` (
   `phone` varchar(50) DEFAULT NULL,
   `address` text,
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `customers`
@@ -266,7 +266,15 @@ CREATE TABLE `customers` (
 
 INSERT INTO `customers` (`id`, `name`, `phone`, `address`, `created_at`) VALUES
 (1, 'Budi', '081234000111', 'Geliting', '2025-11-23 13:39:43'),
-(2, 'Sari', '081234000222', 'Nangatevi', '2025-11-23 13:39:43');
+(2, 'Sari', '081234000222', 'Nangatevi', '2025-11-23 13:39:43'),
+(3, 'Andi', '081234000333', 'Mebung', '2025-11-23 05:39:43'),
+(4, 'Dewi', '081234000444', 'Air Besi', '2025-11-23 05:39:43'),
+(5, 'Rian', '081234000555', 'Kalabahi', '2025-11-23 05:39:43'),
+(6, 'Tina', '081234000666', 'Atabakul', '2025-11-23 05:39:43'),
+(7, 'Eko', '081234000777', 'Leladema', '2025-11-23 05:39:43'),
+(8, 'Fitri', '081234000888', 'Pantar', '2025-11-23 05:39:43'),
+(9, 'Rika', '081234000999', 'Alor', '2025-11-23 05:39:43'),
+(10, 'Dedi', '081234001000', 'Kalimutu', '2025-11-23 05:39:43');
 
 -- --------------------------------------------------------
 
@@ -283,7 +291,7 @@ CREATE TABLE `employees` (
   `address` text,
   `joined_date` date DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `employees`
@@ -295,57 +303,8 @@ INSERT INTO `employees` (`id`, `name`, `position`, `email`, `phone`, `address`, 
 (3, 'Hanum', 'Staff', 'hanum@example.com', '0812340103', 'Geliting', '2024-01-11', '2025-11-23 13:39:43'),
 (4, 'Farras', 'Staff', 'farras@example.com', '0812340104', 'Geliting', '2024-01-12', '2025-11-23 13:39:43'),
 (5, 'Falih', 'Staff', 'falih@example.com', '0812340105', 'Geliting', '2024-01-15', '2025-11-23 13:39:43'),
-(6, 'Firsa', 'Staff', 'firsa@example.com', '0812340106', 'Geliting', '2024-01-16', '2025-11-23 13:39:43');
-
--- --------------------------------------------------------
-
---
--- Table structure for table `partners`
---
-
-CREATE TABLE `partners` (
-  `id` int NOT NULL,
-  `company_name` varchar(255) NOT NULL,
-  `contact_person` varchar(150) DEFAULT NULL,
-  `email` varchar(150) DEFAULT NULL,
-  `phone` varchar(50) DEFAULT NULL,
-  `address` text,
-  `contract_start` date DEFAULT NULL,
-  `contract_duration_months` int DEFAULT NULL,
-  `status` enum('active','completed','paused') DEFAULT 'active',
-  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
---
--- Dumping data for table `partners`
---
-
-INSERT INTO `partners` (`id`, `company_name`, `contact_person`, `email`, `phone`, `address`, `contract_start`, `contract_duration_months`, `status`, `created_at`) VALUES
-(1, 'PT Sukses Makmur', 'Rian', 'rian@sukses.com', '0812000111', 'Kupang', '2024-12-01', 6, 'active', '2025-11-23 13:39:44');
-
--- --------------------------------------------------------
-
---
--- Table structure for table `partner_progress`
---
-
-CREATE TABLE `partner_progress` (
-  `id` int NOT NULL,
-  `partner_id` int NOT NULL,
-  `month_index` int NOT NULL,
-  `progress_percent` int NOT NULL,
-  `notes` text,
-  `recorded_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
---
--- Dumping data for table `partner_progress`
---
-
-INSERT INTO `partner_progress` (`id`, `partner_id`, `month_index`, `progress_percent`, `notes`, `recorded_at`) VALUES
-(1, 1, 1, 20, 'Setup awal berjalan', '2025-11-23 13:39:44'),
-(2, 1, 2, 40, 'Integrasi sistem 40%', '2025-11-23 13:39:44'),
-(3, 1, 3, 60, 'Progres stabil', '2025-11-23 13:39:44');
+(6, 'Firsa', 'Staff', 'firsa@example.com', '0812340106', 'Geliting', '2024-01-16', '2025-11-23 13:39:43'),
+(7, 'Ozil', 'Staff', 'ozilhanif@gmail.com', '082234678871', 'Waidoko', '2024-10-12', '2025-11-24 07:02:59');
 
 -- --------------------------------------------------------
 
@@ -360,7 +319,7 @@ CREATE TABLE `products` (
   `category_id` int NOT NULL,
   `stock` int NOT NULL,
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `products`
@@ -369,34 +328,24 @@ CREATE TABLE `products` (
 INSERT INTO `products` (`id`, `name`, `price`, `category_id`, `stock`, `created_at`) VALUES
 (1, 'Aqua Botol', 5000, 2, 120, '2025-11-23 13:39:43'),
 (2, 'Indomie Goreng', 3500, 1, 130, '2025-11-23 13:39:43'),
-(3, 'Susu UHT', 9000, 3, 80, '2025-11-23 13:39:43');
-
--- --------------------------------------------------------
-
---
--- Table structure for table `transactions`
---
-
-CREATE TABLE `transactions` (
-  `id` int NOT NULL,
-  `customer_id` int DEFAULT NULL,
-  `total` int DEFAULT NULL,
-  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `transaction_items`
---
-
-CREATE TABLE `transaction_items` (
-  `id` int NOT NULL,
-  `transaction_id` int NOT NULL,
-  `product_id` int NOT NULL,
-  `qty` int NOT NULL,
-  `price` int NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+(3, 'Susu UHT', 9000, 3, 80, '2025-11-23 13:39:43'),
+(4, 'Teh Kotak', 4000, 2, 100, '2025-11-23 05:39:43'),
+(5, 'Roti Tawar', 12000, 1, 60, '2025-11-23 05:39:43'),
+(6, 'Telur Ayam 1kg', 25000, 3, 50, '2025-11-23 05:39:43'),
+(7, 'Minyak Goreng', 20000, 1, 70, '2025-11-23 05:39:43'),
+(8, 'Gula Pasir', 15000, 1, 80, '2025-11-23 05:39:43'),
+(9, 'Kopi Sachet', 8000, 3, 90, '2025-11-23 05:39:43'),
+(10, 'Sarden Kaleng', 12000, 1, 40, '2025-11-23 05:39:43'),
+(11, 'Biskuit Marie', 7000, 1, 100, '2025-11-23 05:39:43'),
+(12, 'Mie Instant', 3500, 1, 150, '2025-11-23 05:39:43'),
+(13, 'Teh Celup', 6000, 2, 80, '2025-11-23 05:39:43'),
+(14, 'Susu Kental Manis', 10000, 3, 70, '2025-11-23 05:39:43'),
+(15, 'Air Mineral Galon', 40000, 2, 30, '2025-11-23 05:39:43'),
+(16, 'Kecap Manis', 12000, 1, 50, '2025-11-23 05:39:43'),
+(17, 'Saus Tomat', 10000, 1, 60, '2025-11-23 05:39:43'),
+(18, 'Jagung Kaleng', 9000, 1, 40, '2025-11-23 05:39:43'),
+(19, 'Sereal Sarapan', 18000, 3, 50, '2025-11-23 05:39:43'),
+(20, 'Snack Coklat', 12000, 1, 100, '2025-11-23 05:39:43');
 
 -- --------------------------------------------------------
 
@@ -413,16 +362,103 @@ CREATE TABLE `transaction_logs` (
   `customer_id` int DEFAULT NULL,
   `created_by` int DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `transaction_logs`
 --
 
 INSERT INTO `transaction_logs` (`id`, `tx_date`, `type`, `amount`, `description`, `customer_id`, `created_by`, `created_at`) VALUES
-(1, '2025-11-01', 'in', 15000.00, 'Penjualan tunai - nota #001', 1, NULL, '2025-11-24 01:22:10'),
-(2, '2025-11-02', 'out', 4000.00, 'Beli kemasan', NULL, NULL, '2025-11-24 01:22:10'),
-(3, '2025-11-03', 'in', 7500.00, 'Pelunasan piutang - Budi', 2, NULL, '2025-11-24 01:22:10');
+(1, '2025-11-01', 'in', 50000.00, 'Penjualan Aqua Botol 10 pcs', 1, 1, '2025-11-24 05:26:32'),
+(2, '2025-11-01', 'in', 105000.00, 'Penjualan Indomie Goreng 30 pcs', 2, 2, '2025-11-24 05:26:32'),
+(3, '2025-11-01', 'in', 90000.00, 'Penjualan Susu UHT 10 pcs', 3, 3, '2025-11-24 05:26:32'),
+(4, '2025-11-02', 'in', 40000.00, 'Penjualan Teh Kotak 10 pcs', 4, 1, '2025-11-24 05:26:32'),
+(5, '2025-11-02', 'in', 120000.00, 'Penjualan Roti Tawar 10 pcs', 5, 2, '2025-11-24 05:26:32'),
+(6, '2025-11-02', 'in', 50000.00, 'Penjualan Telur Ayam 1kg 2 pcs', 6, 3, '2025-11-24 05:26:32'),
+(7, '2025-11-03', 'in', 100000.00, 'Penjualan Minyak Goreng 5 pcs', 7, 1, '2025-11-24 05:26:32'),
+(8, '2025-11-03', 'in', 45000.00, 'Penjualan Gula Pasir 3 pcs', 8, 2, '2025-11-24 05:26:32'),
+(9, '2025-11-03', 'in', 80000.00, 'Penjualan Kopi Sachet 10 pcs', 9, 3, '2025-11-24 05:26:32'),
+(10, '2025-11-04', 'in', 120000.00, 'Penjualan Sarden Kaleng 10 pcs', 10, 1, '2025-11-24 05:26:32'),
+(11, '2025-11-04', 'in', 70000.00, 'Penjualan Biskuit Marie 10 pcs', 1, 2, '2025-11-24 05:26:32'),
+(12, '2025-11-04', 'in', 105000.00, 'Penjualan Mie Instant 30 pcs', 2, 3, '2025-11-24 05:26:32'),
+(13, '2025-11-05', 'in', 48000.00, 'Penjualan Teh Celup 8 pcs', 3, 1, '2025-11-24 05:26:32'),
+(14, '2025-11-05', 'in', 20000.00, 'Penjualan Susu Kental Manis 2 pcs', 4, 2, '2025-11-24 05:26:32'),
+(15, '2025-11-05', 'in', 40000.00, 'Penjualan Air Mineral Galon 1 pcs', 5, 3, '2025-11-24 05:26:32'),
+(16, '2025-11-06', 'in', 60000.00, 'Penjualan Kecap Manis 5 pcs', 6, 1, '2025-11-24 05:26:32'),
+(17, '2025-11-06', 'in', 50000.00, 'Penjualan Saus Tomat 5 pcs', 7, 2, '2025-11-24 05:26:32'),
+(18, '2025-11-06', 'in', 36000.00, 'Penjualan Jagung Kaleng 4 pcs', 8, 3, '2025-11-24 05:26:32'),
+(19, '2025-11-07', 'in', 90000.00, 'Penjualan Sereal Sarapan 5 pcs', 9, 1, '2025-11-24 05:26:32'),
+(20, '2025-11-07', 'in', 120000.00, 'Penjualan Snack Coklat 10 pcs', 10, 2, '2025-11-24 05:26:32'),
+(21, '2025-11-07', 'in', 45000.00, 'Penjualan Teh Kotak 5 pcs', 1, 3, '2025-11-24 05:26:32'),
+(22, '2025-11-08', 'in', 60000.00, 'Penjualan Aqua Botol 12 pcs', 2, 1, '2025-11-24 05:26:32'),
+(23, '2025-11-08', 'in', 35000.00, 'Penjualan Indomie Goreng 10 pcs', 3, 2, '2025-11-24 05:26:32'),
+(24, '2025-11-08', 'in', 81000.00, 'Penjualan Susu UHT 9 pcs', 4, 3, '2025-11-24 05:26:32'),
+(25, '2025-11-09', 'in', 42000.00, 'Penjualan Teh Celup 7 pcs', 5, 1, '2025-11-24 05:26:32'),
+(26, '2025-11-09', 'in', 100000.00, 'Penjualan Roti Tawar 10 pcs', 6, 2, '2025-11-24 05:26:32'),
+(27, '2025-11-09', 'in', 120000.00, 'Penjualan Snack Coklat 10 pcs', 7, 3, '2025-11-24 05:26:32'),
+(28, '2025-11-10', 'in', 54000.00, 'Penjualan Kopi Sachet 6 pcs', 8, 1, '2025-11-24 05:26:32'),
+(29, '2025-11-10', 'in', 20000.00, 'Penjualan Susu Kental Manis 2 pcs', 9, 2, '2025-11-24 05:26:32'),
+(30, '2025-11-10', 'in', 40000.00, 'Penjualan Air Mineral Galon 1 pcs', 10, 3, '2025-11-24 05:26:32'),
+(31, '2025-11-11', 'in', 70000.00, 'Penjualan Biskuit Marie 10 pcs', 1, 1, '2025-11-24 05:26:32'),
+(32, '2025-11-11', 'in', 105000.00, 'Penjualan Mie Instant 30 pcs', 2, 2, '2025-11-24 05:26:32'),
+(33, '2025-11-11', 'in', 36000.00, 'Penjualan Jagung Kaleng 4 pcs', 3, 3, '2025-11-24 05:26:32'),
+(34, '2025-11-12', 'in', 48000.00, 'Penjualan Teh Celup 8 pcs', 4, 1, '2025-11-24 05:26:32'),
+(35, '2025-11-12', 'in', 60000.00, 'Penjualan Kecap Manis 5 pcs', 5, 2, '2025-11-24 05:26:32'),
+(36, '2025-11-12', 'in', 50000.00, 'Penjualan Saus Tomat 5 pcs', 6, 3, '2025-11-24 05:26:32'),
+(37, '2025-11-13', 'in', 90000.00, 'Penjualan Sereal Sarapan 5 pcs', 7, 1, '2025-11-24 05:26:32'),
+(38, '2025-11-13', 'in', 120000.00, 'Penjualan Snack Coklat 10 pcs', 8, 2, '2025-11-24 05:26:32'),
+(39, '2025-11-13', 'in', 40000.00, 'Penjualan Teh Kotak 10 pcs', 9, 3, '2025-11-24 05:26:32'),
+(40, '2025-11-14', 'in', 50000.00, 'Penjualan Aqua Botol 10 pcs', 10, 1, '2025-11-24 05:26:32'),
+(41, '2025-11-14', 'in', 105000.00, 'Penjualan Indomie Goreng 30 pcs', 1, 2, '2025-11-24 05:26:32'),
+(42, '2025-11-14', 'in', 90000.00, 'Penjualan Susu UHT 10 pcs', 2, 3, '2025-11-24 05:26:32'),
+(43, '2025-11-15', 'in', 40000.00, 'Penjualan Teh Celup 10 pcs', 3, 1, '2025-11-24 05:26:32'),
+(44, '2025-11-15', 'in', 120000.00, 'Penjualan Roti Tawar 10 pcs', 4, 2, '2025-11-24 05:26:32'),
+(45, '2025-11-15', 'in', 50000.00, 'Penjualan Telur Ayam 1kg 2 pcs', 5, 3, '2025-11-24 05:26:32'),
+(46, '2025-11-16', 'in', 100000.00, 'Penjualan Minyak Goreng 5 pcs', 6, 1, '2025-11-24 05:26:32'),
+(47, '2025-11-16', 'in', 45000.00, 'Penjualan Gula Pasir 3 pcs', 7, 2, '2025-11-24 05:26:32'),
+(48, '2025-11-16', 'in', 80000.00, 'Penjualan Kopi Sachet 10 pcs', 8, 3, '2025-11-24 05:26:32'),
+(49, '2025-11-17', 'in', 120000.00, 'Penjualan Sarden Kaleng 10 pcs', 9, 1, '2025-11-24 05:26:32'),
+(50, '2025-11-17', 'in', 70000.00, 'Penjualan Biskuit Marie 10 pcs', 10, 2, '2025-11-24 05:26:32'),
+(51, '2025-11-17', 'in', 105000.00, 'Penjualan Mie Instant 30 pcs', 1, 3, '2025-11-24 05:26:32'),
+(52, '2025-11-18', 'in', 48000.00, 'Penjualan Teh Celup 8 pcs', 2, 1, '2025-11-24 05:26:32'),
+(53, '2025-11-18', 'in', 20000.00, 'Penjualan Susu Kental Manis 2 pcs', 3, 2, '2025-11-24 05:26:32'),
+(54, '2025-11-18', 'in', 40000.00, 'Penjualan Air Mineral Galon 1 pcs', 4, 3, '2025-11-24 05:26:32'),
+(55, '2025-11-19', 'in', 60000.00, 'Penjualan Kecap Manis 5 pcs', 5, 1, '2025-11-24 05:26:32'),
+(56, '2025-11-19', 'in', 50000.00, 'Penjualan Saus Tomat 5 pcs', 6, 2, '2025-11-24 05:26:32'),
+(57, '2025-11-19', 'in', 36000.00, 'Penjualan Jagung Kaleng 4 pcs', 7, 3, '2025-11-24 05:26:32'),
+(58, '2025-11-20', 'in', 90000.00, 'Penjualan Sereal Sarapan 5 pcs', 8, 1, '2025-11-24 05:26:32'),
+(59, '2025-11-20', 'in', 120000.00, 'Penjualan Snack Coklat 10 pcs', 9, 2, '2025-11-24 05:26:32'),
+(60, '2025-11-20', 'in', 40000.00, 'Penjualan Teh Kotak 10 pcs', 10, 3, '2025-11-24 05:26:32'),
+(61, '2025-11-21', 'in', 50000.00, 'Penjualan Aqua Botol 10 pcs', 1, 1, '2025-11-24 05:26:32'),
+(62, '2025-11-21', 'in', 105000.00, 'Penjualan Indomie Goreng 30 pcs', 2, 2, '2025-11-24 05:26:32'),
+(63, '2025-11-21', 'in', 90000.00, 'Penjualan Susu UHT 10 pcs', 3, 3, '2025-11-24 05:26:32'),
+(64, '2025-11-22', 'in', 40000.00, 'Penjualan Teh Celup 10 pcs', 4, 1, '2025-11-24 05:26:32'),
+(65, '2025-11-22', 'in', 120000.00, 'Penjualan Roti Tawar 10 pcs', 5, 2, '2025-11-24 05:26:32'),
+(66, '2025-11-22', 'in', 50000.00, 'Penjualan Telur Ayam 1kg 2 pcs', 6, 3, '2025-11-24 05:26:32'),
+(67, '2025-11-23', 'in', 100000.00, 'Penjualan Minyak Goreng 5 pcs', 7, 1, '2025-11-24 05:26:32'),
+(68, '2025-11-23', 'in', 45000.00, 'Penjualan Gula Pasir 3 pcs', 8, 2, '2025-11-24 05:26:32'),
+(69, '2025-11-23', 'in', 80000.00, 'Penjualan Kopi Sachet 10 pcs', 9, 3, '2025-11-24 05:26:32'),
+(70, '2025-11-23', 'in', 120000.00, 'Penjualan Sarden Kaleng 10 pcs', 10, 1, '2025-11-24 05:26:32'),
+(71, '2025-11-24', 'out', 50000.00, 'Beli stok Aqua Botol 50 pcs', 1, 1, '2025-11-24 05:32:09'),
+(72, '2025-11-24', 'out', 75000.00, 'Beli stok Indomie Goreng 50 pcs', 2, 2, '2025-11-24 05:32:09'),
+(73, '2025-11-25', 'out', 60000.00, 'Beli stok Susu UHT 20 pcs', 3, 3, '2025-11-24 05:32:09'),
+(74, '2025-11-25', 'out', 40000.00, 'Beli stok Teh Kotak 10 pcs', 4, 1, '2025-11-24 05:32:09'),
+(75, '2025-11-26', 'out', 120000.00, 'Beli stok Roti Tawar 10 pcs', 5, 2, '2025-11-24 05:32:09'),
+(76, '2025-11-26', 'out', 50000.00, 'Beli stok Telur Ayam 1kg 10 pcs', 6, 3, '2025-11-24 05:32:09'),
+(77, '2025-11-27', 'out', 100000.00, 'Beli stok Minyak Goreng 5 pcs', 7, 1, '2025-11-24 05:32:09'),
+(78, '2025-11-27', 'out', 45000.00, 'Beli stok Gula Pasir 3 pcs', 8, 2, '2025-11-24 05:32:09'),
+(79, '2025-11-28', 'out', 80000.00, 'Beli stok Kopi Sachet 10 pcs', 9, 3, '2025-11-24 05:32:09'),
+(80, '2025-11-28', 'out', 120000.00, 'Beli stok Sarden Kaleng 10 pcs', 10, 1, '2025-11-24 05:32:09'),
+(81, '2025-11-29', 'out', 70000.00, 'Beli stok Biskuit Marie 10 pcs', 1, 2, '2025-11-24 05:32:09'),
+(82, '2025-11-29', 'out', 105000.00, 'Beli stok Mie Instant 30 pcs', 2, 3, '2025-11-24 05:32:09'),
+(83, '2025-11-30', 'out', 48000.00, 'Beli stok Teh Celup 8 pcs', 3, 1, '2025-11-24 05:32:09'),
+(84, '2025-11-30', 'out', 20000.00, 'Beli stok Susu Kental Manis 2 pcs', 4, 2, '2025-11-24 05:32:09'),
+(85, '2025-12-01', 'out', 40000.00, 'Beli stok Air Mineral Galon 1 pcs', 5, 3, '2025-11-24 05:32:09'),
+(86, '2025-12-01', 'out', 60000.00, 'Beli stok Kecap Manis 5 pcs', 6, 1, '2025-11-24 05:32:09'),
+(87, '2025-12-02', 'out', 50000.00, 'Beli stok Saus Tomat 5 pcs', 7, 2, '2025-11-24 05:32:09'),
+(88, '2025-12-02', 'out', 36000.00, 'Beli stok Jagung Kaleng 4 pcs', 8, 3, '2025-11-24 05:32:09'),
+(89, '2025-12-03', 'out', 90000.00, 'Beli stok Sereal Sarapan 5 pcs', 9, 1, '2025-11-24 05:32:09'),
+(90, '2025-12-03', 'out', 120000.00, 'Beli stok Snack Coklat 10 pcs', 10, 2, '2025-11-24 05:32:09');
 
 -- --------------------------------------------------------
 
@@ -436,37 +472,14 @@ CREATE TABLE `users` (
   `password` varchar(255) NOT NULL,
   `role` enum('admin') DEFAULT 'admin',
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `users`
 --
 
 INSERT INTO `users` (`id`, `username`, `password`, `role`, `created_at`) VALUES
-(1, 'admin', '$2y$10$bUyo4ZW2omwhz9lklg8a1ONzVpFjq1Q1ISpOhdecYvn.FIuUjDCHu', 'admin', '2025-11-23 13:39:43');
-
--- --------------------------------------------------------
-
---
--- Table structure for table `warehouse_stock`
---
-
-CREATE TABLE `warehouse_stock` (
-  `id` int NOT NULL,
-  `item_name` varchar(255) NOT NULL,
-  `qty` int NOT NULL,
-  `location` varchar(150) DEFAULT NULL,
-  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
---
--- Dumping data for table `warehouse_stock`
---
-
-INSERT INTO `warehouse_stock` (`id`, `item_name`, `qty`, `location`, `created_at`) VALUES
-(1, 'Kardus Besar', 120, 'Rak A1', '2025-11-23 13:39:43'),
-(2, 'Bubble Wrap', 300, 'Rak B2', '2025-11-23 13:39:43'),
-(3, 'Plastik Packing', 500, 'Rak C1', '2025-11-23 13:39:43');
+(1, 'hanan', '$2y$10$gDFO2UQaNPK6v0vIY0HxLOPgeo5006QMcd4G/Y/ikfHAd1tNkGfva', 'admin', '2025-11-23 13:39:43');
 
 --
 -- Indexes for dumped tables
@@ -518,39 +531,11 @@ ALTER TABLE `employees`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `partners`
---
-ALTER TABLE `partners`
-  ADD PRIMARY KEY (`id`);
-
---
--- Indexes for table `partner_progress`
---
-ALTER TABLE `partner_progress`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `partner_id` (`partner_id`);
-
---
 -- Indexes for table `products`
 --
 ALTER TABLE `products`
   ADD PRIMARY KEY (`id`),
   ADD KEY `fk_category` (`category_id`);
-
---
--- Indexes for table `transactions`
---
-ALTER TABLE `transactions`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `customer_id` (`customer_id`);
-
---
--- Indexes for table `transaction_items`
---
-ALTER TABLE `transaction_items`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `transaction_id` (`transaction_id`),
-  ADD KEY `product_id` (`product_id`);
 
 --
 -- Indexes for table `transaction_logs`
@@ -567,12 +552,6 @@ ALTER TABLE `transaction_logs`
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `username` (`username`);
-
---
--- Indexes for table `warehouse_stock`
---
-ALTER TABLE `warehouse_stock`
-  ADD PRIMARY KEY (`id`);
 
 --
 -- AUTO_INCREMENT for dumped tables
@@ -612,61 +591,31 @@ ALTER TABLE `client_progress`
 -- AUTO_INCREMENT for table `customers`
 --
 ALTER TABLE `customers`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `employees`
 --
 ALTER TABLE `employees`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
-
---
--- AUTO_INCREMENT for table `partners`
---
-ALTER TABLE `partners`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
-
---
--- AUTO_INCREMENT for table `partner_progress`
---
-ALTER TABLE `partner_progress`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `products`
 --
 ALTER TABLE `products`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
-
---
--- AUTO_INCREMENT for table `transactions`
---
-ALTER TABLE `transactions`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
-
---
--- AUTO_INCREMENT for table `transaction_items`
---
-ALTER TABLE `transaction_items`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
 
 --
 -- AUTO_INCREMENT for table `transaction_logs`
 --
 ALTER TABLE `transaction_logs`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=91;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
-
---
--- AUTO_INCREMENT for table `warehouse_stock`
---
-ALTER TABLE `warehouse_stock`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- Constraints for dumped tables
@@ -691,29 +640,10 @@ ALTER TABLE `client_progress`
   ADD CONSTRAINT `client_progress_ibfk_1` FOREIGN KEY (`client_id`) REFERENCES `clients` (`id`) ON DELETE CASCADE;
 
 --
--- Constraints for table `partner_progress`
---
-ALTER TABLE `partner_progress`
-  ADD CONSTRAINT `partner_progress_ibfk_1` FOREIGN KEY (`partner_id`) REFERENCES `partners` (`id`) ON DELETE CASCADE;
-
---
 -- Constraints for table `products`
 --
 ALTER TABLE `products`
   ADD CONSTRAINT `fk_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`);
-
---
--- Constraints for table `transactions`
---
-ALTER TABLE `transactions`
-  ADD CONSTRAINT `transactions_ibfk_1` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`) ON DELETE SET NULL;
-
---
--- Constraints for table `transaction_items`
---
-ALTER TABLE `transaction_items`
-  ADD CONSTRAINT `transaction_items_ibfk_1` FOREIGN KEY (`transaction_id`) REFERENCES `transactions` (`id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `transaction_items_ibfk_2` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `transaction_logs`

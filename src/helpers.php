@@ -14,7 +14,8 @@ function is_logged_in()
 function require_login()
 {
    if (!is_logged_in()) {
-      header('Location: /login.php');
+      $base = 'https://ananfr.my.id/projects/ruang-etalasys/';
+      header('Location:' . $base . 'public/login.php');
       exit;
    }
 }

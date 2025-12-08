@@ -1,8 +1,6 @@
 <?php
 require '../../src/config.php';
 require '../../src/helpers.php';
-require '../../src/layout/header.php';
-require '../../src/layout/sidebar.php';
 require_login();
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
    $name = $_POST['name'];
@@ -13,9 +11,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
    $joined = $_POST['joined_date'];
    $stmt = $pdo->prepare('INSERT INTO employees (name,position,email,phone,address,joined_date) VALUES (?,?,?,?,?,?)');
    $stmt->execute([$name, $position, $email, $phone, $address, $joined]);
-   header('Location: employees.php');
+   header('Location:' . $base . 'public/employees/employees.php');
    exit;
 }
+require '../../src/layout/header.php';
+require '../../src/layout/sidebar.php';
 ?>
 
 

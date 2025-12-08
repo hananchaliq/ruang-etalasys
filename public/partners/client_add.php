@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_POST['targets'],
         $_POST['segment_focus']
     ]);
-    header('Location: clients.php');
+    header('Location:' . $base . 'public/partners/clients.php');
     exit;
 }
 ?>

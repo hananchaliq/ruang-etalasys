@@ -1,20 +1,28 @@
 <?php
 require '../../src/config.php';
 require '../../src/helpers.php';
-require '../../src/layout/header.php';
-require '../../src/layout/sidebar.php';
-require_login();
+require_login(); // login dulu, sebelum output
+
+// ambil product list dulu
 $products = $pdo->query('SELECT * FROM products')->fetchAll();
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
    $pid = $_POST['product_id'];
    $qty = (int) $_POST['qty'];
+
    $stmt = $pdo->prepare('UPDATE products SET stock = stock - ? WHERE id = ?');
    $stmt->execute([$qty, $pid]);
-   header('Location: stock_list.php');
+
+   // redirect harus sebelum HTML keluar
+   header('Location: ' . $base . 'warehouse/stock_list.php');
    exit;
 }
-?>
 
+// ---- HTML MULAI DI BAWAH SINI ---- //
+require '../../src/layout/header.php';
+require '../../src/layout/sidebar.php';
+?>
 
 <h1 class="text-2xl mb-4">Stock Out</h1>
 <form method="post" class="bg-gray-800 p-4 rounded">

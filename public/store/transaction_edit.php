@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         WHERE id=?");
    $u->execute([$tx_date, $type, $amount, $desc, $customer_id, $id]);
 
-   header("Location: transactions.php");
+   header("Location:' . $base . 'public/store/transactions.php");
    exit;
 }
 ?>

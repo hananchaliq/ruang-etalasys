@@ -50,7 +50,7 @@ $running = 0;
          </select>
       </div>
       <button class="bg-blue-700 px-3 py-2 rounded">Filter</button>
-      <a href="transaction_add.php" class="bg-green-600 px-4 py-2 rounded ml-auto">+ Add Note</a>
+      <a href="<?= $base ?>public/store/transaction_add.php" class="bg-green-600 px-4 py-2 rounded ml-auto">+ Add Note</a>
    </form>
 
    <div class="bg-gray-800 rounded p-3 overflow-x-auto">
@@ -88,8 +88,8 @@ $running = 0;
                   <td class="p-2"><?= $credit ?></td>
                   <td class="p-2"><?= number_format($running, 2, ',', '.') ?></td>
                   <td class="p-2">
-                     <a href="transaction_edit.php?id=<?= $r['id'] ?>" class="text-blue-300">Edit</a>
-                     <a href="transaction_delete.php?id=<?= $r['id'] ?>" class="text-red-400 ml-2"
+                     <a href="<?= $base ?>public/store/transaction_edit.php?id=<?= $r['id'] ?>" class="text-blue-300">Edit</a>
+                     <a href="<?= $base ?>public/store/transaction_delete.php?id=<?= $r['id'] ?>" class="text-red-400 ml-2"
                         onclick="return confirm('Delete this record?')">Delete</a>
                   </td>
                </tr>

@@ -1,6 +1,6 @@
 <?php
-require '../src/config.php';
+require 'src/config.php';
 session_destroy();
-header('Location: /login.php');
+header('Location:' . $base . 'public/login.php');
 exit;
 ?>

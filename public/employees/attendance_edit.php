@@ -7,7 +7,7 @@ require '../../src/layout/sidebar.php';
 
 $id = $_GET['id'] ?? null;
 if (!$id)
-   header("Location: attendance_report.php");
+   header('Location:' . $base . 'public/employees/attendance_report.php');
 
 $stmt = $pdo->prepare("SELECT * FROM attendance WHERE id=?");
 $stmt->execute([$id]);
@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
    $upd = $pdo->prepare("UPDATE attendance SET employee_id=?, date=?, status=?, note=? WHERE id=?");
    $upd->execute([$employee_id, $date, $status, $note, $id]);
 
-   header("Location: attendance_report.php");
+   header('Location:at' . $base . 'public/employees/attendance_report.php');
    exit;
 }
 ?>

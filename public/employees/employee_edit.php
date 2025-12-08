@@ -1,8 +1,6 @@
 <?php
 require '../../src/config.php';
 require '../../src/helpers.php';
-require '../../src/layout/header.php';
-require '../../src/layout/sidebar.php';
 require_login();
 $id = $_GET['id'] ?? null;
 if (!$id)
@@ -19,9 +17,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
    $joined = $_POST['joined_date'];
    $u = $pdo->prepare('UPDATE employees SET name=?,position=?,email=?,phone=?,address=?,joined_date=? WHERE id=?');
    $u->execute([$name, $position, $email, $phone, $address, $joined, $id]);
-   header('Location: employees.php');
+   header('Location:' . $base . 'public/employees/employees.php');
    exit;
 }
+require '../../src/layout/header.php';
+require '../../src/layout/sidebar.php';
 ?>
 
 

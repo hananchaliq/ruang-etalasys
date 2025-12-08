@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
    if ($user && password_verify($password, $user['password'])) {
       $_SESSION['user_id'] = $user['id'];
       $_SESSION['user_name'] = $user['name'];
-      header('Location: /dashboard.php');
+      header('Location:' . $base . 'public/dashboard.php');
       exit;
    } else {
       $error = 'Username or password incorrect';
@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body class="bg-gray-900 text-gray-100 flex items-center justify-center min-h-screen">
    <div class="w-full max-w-md bg-gray-800 shadow-lg rounded p-6">
       <div class="text-center mb-4">
-         <img src="/assets/img/logo1.png" class="mx-auto w-16 h-16 mb-2 rounded">
+         <img src="<?= $base ?>public/assets/img/logo1.png" class="mx-auto w-16 h-16 mb-2 rounded">
          <h2 class="text-2xl font-bold">Ruang Etalasys</h2>
       </div>
       <?php if ($error): ?>

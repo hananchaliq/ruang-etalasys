@@ -10,5 +10,5 @@ if ($id) {
    $stmt->execute([$id]);
 }
 
-header("Location: transactions.php");
+header('Location:' . $base . 'public/store/transactions.php');
 exit;

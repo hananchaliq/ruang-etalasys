@@ -1,16 +1,16 @@
 <?php
 require '../../src/config.php';
 require '../../src/helpers.php';
-require '../../src/layout/header.php';
-require '../../src/layout/sidebar.php';
 require_login();
 $customers = $pdo->query('SELECT * FROM customers ORDER BY id DESC')->fetchAll();
+require '../../src/layout/header.php';
+require '../../src/layout/sidebar.php';
 ?>
 
 
 <div class="flex justify-between items-center mb-4">
    <h1 class="text-2xl">Customers</h1>
-   <a href="/store/customers.php#add" class="bg-blue-700 px-3 py-2 rounded">+ Add</a>
+   <a href="<?= $base ?>public/store/customer_add.php" class="bg-blue-700 px-3 py-2 rounded">+ Add</a>
 </div>
 
 

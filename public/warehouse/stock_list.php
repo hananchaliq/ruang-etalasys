@@ -1,10 +1,11 @@
 <?php
 require '../../src/config.php';
 require '../../src/helpers.php';
-require '../../src/layout/header.php';
-require '../../src/layout/sidebar.php';
 require_login();
 $stock = $pdo->query('SELECT * FROM products ORDER BY id DESC')->fetchAll();
+
+require '../../src/layout/header.php';
+require '../../src/layout/sidebar.php';
 ?>
 
 

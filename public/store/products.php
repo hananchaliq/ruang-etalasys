@@ -10,7 +10,7 @@ $products = $pdo->query('SELECT p.*, c.name as cat FROM products p LEFT JOIN cat
 
 <div class="flex justify-between items-center mb-6">
    <h1 class="text-2xl font-semibold">Products</h1>
-   <a href="product_add.php" class="bg-blue-700 text-white px-4 py-2 rounded">+ New Product</a>
+   <a href="<?= $base ?>public/store/product_add.php" class="bg-blue-700 text-white px-4 py-2 rounded">+ New Product</a>
 </div>
 
 
@@ -34,7 +34,22 @@ $products = $pdo->query('SELECT p.*, c.name as cat FROM products p LEFT JOIN cat
                <td class="p-3"><?= e($p['cat']) ?></td>
                <td class="p-3 text-left">Rp <?= number_format($p['price']) ?></td>
                <td class="p-3 text-center"><?= e($p['stock']) ?></td>
-               <td class="p-3"><a href="product_edit.php?id=<?= $p['id'] ?>" class="text-blue-300 text-ce">Edit</a></td>
+               <td class="p-3 flex gap-3 justify-center">
+                  <!-- Tombol Edit -->
+                  <a href="<?= $base ?>public/store/product_edit.php?id=<?= $p['id'] ?>"
+                     class="text-blue-300 hover:text-blue-400">Edit</a>
+
+                  <!-- Tombol Delete -->
+                  <form method="post" action="<?= $base ?>public/store/product_delete.php"
+                     onsubmit="return confirm('Yakin hapus produk ini?');">
+                     <input type="hidden" name="id" value="<?= $p['id'] ?>">
+                     <button type="submit" class="text-red-400 hover:text-red-500">
+                        Delete
+                     </button>
+                  </form>
+
+               </td>
+
             </tr>
          <?php endforeach; ?>
       </tbody>

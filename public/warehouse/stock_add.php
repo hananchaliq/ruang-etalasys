@@ -3,7 +3,7 @@ require '../../src/config.php';
 if (isset($_POST['save'])) {
    $stmt = $pdo->prepare("INSERT INTO warehouse_stock (item_name, qty, location) VALUES (?,?,?)");
    $stmt->execute([$_POST['item_name'], $_POST['qty'], $_POST['location']]);
-   header('Location: stock_list.php');
+   header('Location:' . $base . 'public/warehouse/stock_list.php');
    exit;
 }
 require '../../src/layout/header.php';

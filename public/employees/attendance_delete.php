@@ -10,5 +10,5 @@ if ($id) {
    $del->execute([$id]);
 }
 
-header("Location: attendance_report.php");
+header('Location:' . $base . 'public/employees/attendance_report.php');
 exit;

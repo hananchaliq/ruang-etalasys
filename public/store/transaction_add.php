@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       VALUES (?,?,?,?,?,?)");
    $stmt->execute([$tx_date, $type, $amount, $desc, $customer_id, $_SESSION['user_id']]);
 
-   header("Location: transactions.php");
+   header("Location:' . $base . 'public/store/transactions.php");
    exit;
 }
 ?>
@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <textarea name="description" class="w-full p-2 rounded bg-gray-700 mb-3"></textarea>
 
       <button class="bg-blue-700 px-4 py-2 rounded">Save</button>
-      <a href="transactions.php" class="ml-2 text-gray-300">Cancel</a>
+      <a href="<?= $base ?>public/store/transactions.php" class="ml-2 text-gray-300">Cancel</a>
    </form>
 </div>
 

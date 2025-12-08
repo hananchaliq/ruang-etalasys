@@ -16,7 +16,7 @@
       class="w-64 bg-[#20487c] text-white text-[14px] fixed inset-y-0 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 z-40">
 
       <div class="p-4 flex items-start gap-3 border-b bg-gray-900">
-         <img src="/assets/img/logo1.png" alt="Logo" class="w-16 rounded">
+         <img src="<?= $base ?>public/assets/img/logo1.png" alt="Logo" class="w-16 rounded">
          <div>
             <div class="font-bold text-lg leading-none pt-2">
                Ru<span class="text-[#5B89C5]">ang</span><br>
@@ -27,47 +27,47 @@
       </div>
 
       <nav class="mt-4 px-2">
-         <a href="/dashboard.php" class="block py-2 px-3 rounded hover:bg-[#0865A8]"><i
+         <a href="<?= $base ?>public/dashboard.php" class="block py-2 px-3 rounded hover:bg-[#0865A8]"><i
                class="fa-solid fa-chart-pie"></i> Dashboard</a>
 
          <div class="mt-3 text-xs px-3 text-blue-200">STORE</div>
          <div class="ml-1">
-            <a href="/store/products.php" class="block py-2 px-3 rounded hover:bg-[#0865A8]"><i
+            <a href="<?= $base ?>public/store/products.php" class="block py-2 px-3 rounded hover:bg-[#0865A8]"><i
                   class="fa-solid fa-boxes-packing"></i> Products</a>
-            <a href="/store/transactions.php" class="block py-2 px-3 rounded hover:bg-[#0865A8]"><i
+            <a href="<?= $base ?>public/store/transactions.php" class="block py-2 px-3 rounded hover:bg-[#0865A8]"><i
                   class="fa-solid fa-newspaper"></i> Transaction Report</a>
-            <a href="/store/customers.php" class="block py-2 px-3 rounded hover:bg-[#0865A8]"><i
+            <a href="<?= $base ?>public/store/customers.php" class="block py-2 px-3 rounded hover:bg-[#0865A8]"><i
                   class="fa-solid fa-user-group"></i> Customers</a>
          </div>
 
          <div class="mt-3 text-xs px-3 text-blue-200">WAREHOUSE</div>
          <div class="ml-1">
-            <a href="/warehouse/stock_list.php" class="block py-2 px-3 rounded hover:bg-[#0865A8]"><i
+            <a href="<?= $base ?>public/warehouse/stock_list.php" class="block py-2 px-3 rounded hover:bg-[#0865A8]"><i
                   class="fa-solid fa-clipboard-list"></i> Stock List</a>
-            <a href="/warehouse/stock_in.php" class="block py-2 px-3 rounded hover:bg-[#0865A8]"><i
+            <a href="<?= $base ?>public/warehouse/stock_in.php" class="block py-2 px-3 rounded hover:bg-[#0865A8]"><i
                   class="fa-solid fa-folder-plus"></i> Stock In</a>
-            <a href="/warehouse/stock_out.php" class="block py-2 px-3 rounded hover:bg-[#0865A8]"><i
+            <a href="<?= $base ?>public/warehouse/stock_out.php" class="block py-2 px-3 rounded hover:bg-[#0865A8]"><i
                   class="fa-solid fa-folder-minus"></i> Stock Out</a>
          </div>
 
          <div class="mt-3 text-xs px-3 text-blue-200">EMPLOYEES</div>
          <div class="ml-1">
-            <a href="/employees/employees.php" class="block py-2 px-3 rounded hover:bg-[#0865A8]"><i
+            <a href="<?= $base ?>public/employees/employees.php" class="block py-2 px-3 rounded hover:bg-[#0865A8]"><i
                   class="fa-solid fa-people-roof"></i> Employees</a>
-            <a href="/employees/attendance_report.php" class="block py-2 px-3 rounded hover:bg-[#0865A8]"><i
+            <a href="<?= $base ?>public/employees/attendance_report.php" class="block py-2 px-3 rounded hover:bg-[#0865A8]"><i
                   class="fa-solid fa-book"></i> Attendance Report</a>
          </div>
 
          <div class="mt-3 text-xs px-3 text-blue-200">PARTNERS</div>
          <div class="ml-1">
-            <a href="/partners/clients.php" class="block py-2 px-3 rounded hover:bg-[#0865A8]"><i
+            <a href="<?= $base ?>public/partners/clients.php" class="block py-2 px-3 rounded hover:bg-[#0865A8]"><i
                   class="fa-solid fa-handshake"></i> Clients</a>
-            <a href="/partners/client_progress.php" class="block py-2 px-3 rounded hover:bg-[#0865A8]"><i
+            <a href="partners/client_progress.php" class="block py-2 px-3 rounded hover:bg-[#0865A8]"><i
                   class="fa-solid fa-chart-simple"></i> Client Progress</a>
          </div>
 
          <div class="mt-6 px-3">
-            <a href="/logout.php" class="block py-2 px-3 rounded bg-red-600 hover:bg-red-700 text-center">Logout</a>
+            <a href="<?= $base ?>public/logout.php" class="block py-2 px-3 rounded bg-red-600 hover:bg-red-700 text-center">Logout</a>
          </div>
       </nav>
    </aside>

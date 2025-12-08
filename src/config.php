@@ -1,9 +1,10 @@
 <?php
-$host = 'localhost';
-$db = 'if0_40593451_nan_ruang_etalasys';
-$user = 'if0_40593451';
-$pass = 'nl3cLPqv8AePm';
+$host = '103.160.37.195';
+$db = 'aira_nan_ruang_etalasys';
+$user = 'aira_nan';
+$pass = 'hanan_chaliq';
 $charset = 'utf8mb4';
+$base = 'https://ananfr.my.id/projects/ruang-etalasys/';
 
 $dsn = "mysql:host=$host;dbname=$db;charset=$charset";
 

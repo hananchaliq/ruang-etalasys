@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
    $stmt = $pdo->prepare("INSERT INTO attendance (employee_id,date,status,note) VALUES (?,?,?,?)");
    $stmt->execute([$employee_id, $date, $status, $note]);
 
-   header("Location: attendance_report.php");
+   header('Location:' . $base . 'public/employees/attendance_report.php');
    exit;
 }
 ?>

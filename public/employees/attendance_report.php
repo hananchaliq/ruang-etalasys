@@ -2,8 +2,6 @@
 require '../../src/config.php';
 require '../../src/helpers.php';
 require_login();
-require '../../src/layout/header.php';
-require '../../src/layout/sidebar.php';
 
 // filters
 $from = $_GET['from'] ?? '2025-01-01';
@@ -33,6 +31,9 @@ $rows = $stmt->fetchAll();
 
 // list employees
 $employees = $pdo->query("SELECT id, name FROM employees ORDER BY name")->fetchAll();
+
+require '../../src/layout/header.php';
+require '../../src/layout/sidebar.php';
 ?>
 
 <div class="py-1">
@@ -59,7 +60,7 @@ $employees = $pdo->query("SELECT id, name FROM employees ORDER BY name")->fetchA
          </select>
       </div>
       <button class="bg-blue-700 px-4 py-2 rounded">Filter</button>
-      <a href="attendance_add.php" class="bg-green-600 px-4 py-2 rounded ml-auto">+ Add Attendance</a>
+      <a href="<?= $base ?>public/employees/attendance_add.php" class="bg-green-600 px-4 py-2 rounded ml-auto">+ Add Attendance</a>
    </form>
 
    <div class="bg-gray-800 rounded p-4 overflow-x-auto">
@@ -91,8 +92,8 @@ $employees = $pdo->query("SELECT id, name FROM employees ORDER BY name")->fetchA
                   </td>
                   <td class="p-2"><?= e($r['note']) ?></td>
                   <td class="p-2">
-                     <a href="attendance_edit.php?id=<?= $r['id'] ?>" class="text-blue-300">Edit</a>
-                     <a onclick="return confirm('Delete entry?')" href="attendance_delete.php?id=<?= $r['id'] ?>"
+                     <a href="<?= $base ?>public/employees/attendance_edit.php?id=<?= $r['id'] ?>" class="text-blue-300">Edit</a>
+                     <a onclick="return confirm('Delete entry?')" href="<?= $base ?>public/employees/attendance_delete.php?id=<?= $r['id'] ?>"
                         class="text-red-400 ml-2">Delete</a>
                   </td>
                </tr>
